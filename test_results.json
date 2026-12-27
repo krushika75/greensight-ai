@@ -1,0 +1,471 @@
+{
+  "executed_at_utc": "2026-12-27T06:26:46.305344+00:00",
+  "live_url": "https://greensight-ai-one.vercel.app",
+  "total_checks": 44,
+  "passed": 44,
+  "failed": 0,
+  "unit_tests": [
+    {
+      "id": "TC-01",
+      "category": "unit",
+      "component": "dataset_loader.py",
+      "scenario": "Empty data/raw/ folder",
+      "expected": "status=missing_dataset, 0 records",
+      "actual": "status=missing_dataset, total_records=0",
+      "status": "PASS"
+    },
+    {
+      "id": "TC-02",
+      "category": "unit",
+      "component": "dataset_loader.py",
+      "scenario": "Corrupt non-ZIP file renamed .zip",
+      "expected": "status=unreadable_dataset, graceful error",
+      "actual": "status=unreadable_dataset",
+      "status": "PASS"
+    },
+    {
+      "id": "TC-03",
+      "category": "unit",
+      "component": "dataset_loader.py",
+      "scenario": "40 long-format CPCB rows with null state/station",
+      "expected": "All 40 valid rows preserved",
+      "actual": "40 rows preserved across 1 view(s)",
+      "status": "PASS"
+    },
+    {
+      "id": "TC-04",
+      "category": "unit",
+      "component": "dataset_loader.py",
+      "scenario": "CO vs CO2 guard & BTX VOC-related notes",
+      "expected": "CO present, CO2 missing, BTX != Total VOC",
+      "actual": "co=True, co2_missing=True, btx_notes=3",
+      "status": "PASS"
+    },
+    {
+      "id": "TC-05",
+      "category": "unit",
+      "component": "dataset_loader.py / analytics.py",
+      "scenario": "Null-island (0,0) & unknown city guard",
+      "expected": "(0,0) rejected; UnknownCityNoCoords unmapped",
+      "actual": "bad_lat_null=True, unmapped=['FlatCity', 'ShortCity', 'UnknownCityNoCoords']",
+      "status": "PASS"
+    },
+    {
+      "id": "TC-06",
+      "category": "unit",
+      "component": "dataset_loader.py",
+      "scenario": "Reload unchanged ZIP hits SHA-256 Parquet cache",
+      "expected": "Loaded from local Parquet cache",
+      "actual": "message='Loaded from local Parquet cache.', fp=1f2661fdb8c9525b",
+      "status": "PASS"
+    },
+    {
+      "id": "TC-07",
+      "category": "unit",
+      "component": "forecasting.py",
+      "scenario": "ShortCity (10 daily rows < 30 min)",
+      "expected": "available=False with clear reason",
+      "actual": "available=False, reason=''",
+      "status": "PASS"
+    },
+    {
+      "id": "TC-08",
+      "category": "unit",
+      "component": "forecasting.py",
+      "scenario": "FlatCity (constant PM2.5 = 50.0, std=0)",
+      "expected": "available=False with clear reason",
+      "actual": "available=False, reason=''",
+      "status": "PASS"
+    },
+    {
+      "id": "TC-09",
+      "category": "unit",
+      "component": "forecasting.py",
+      "scenario": "120-day seasonal PM2.5 chronological 80/20 split",
+      "expected": "Ridge beats Naive & Seasonal-Naive",
+      "actual": "winner='Ridge Lag Regression', metrics=[('Ridge Lag Regression', 4.77, 5.83), ('Naive Baseline (Last Value)', 13.86, 16.61), ('Seasonal-Naive Baseline (7d lag)', 4.97, 6.68)]",
+      "status": "PASS"
+    },
+    {
+      "id": "TC-10",
+      "category": "unit",
+      "component": "precautions.py",
+      "scenario": "PM2.5=160 classification & Green City hub",
+      "expected": "Tier 4 (High), 6 pillars, 8 checklist items",
+      "actual": "tier=4 (High), pillars=6, checklist=8",
+      "status": "PASS"
+    },
+    {
+      "id": "TC-11",
+      "category": "unit",
+      "component": "all_india_forecast.py",
+      "scenario": "India bounds guard (Delhi, Tawang vs London)",
+      "expected": "Delhi=True, Tawang=True, London=False",
+      "actual": "Delhi=True, Tawang=True, London=False",
+      "status": "PASS"
+    },
+    {
+      "id": "TC-12",
+      "category": "unit",
+      "component": "MapPage.tsx",
+      "scenario": "Static audit for popup HTML XSS escaping",
+      "expected": "escapeHtml() defined & invoked in popups",
+      "actual": "defined=True, invocations=21",
+      "status": "PASS"
+    }
+  ],
+  "live_checks": [
+    {
+      "id": "UI-01",
+      "category": "spa_route",
+      "target": "Route /",
+      "path": "/",
+      "http_status": 200,
+      "latency_ms": 1639.0,
+      "bytes": 1820,
+      "detail": "HTTP 200 (1639.0 ms, 1820 B)",
+      "status": "PASS"
+    },
+    {
+      "id": "UI-02",
+      "category": "spa_route",
+      "target": "Route /dashboard",
+      "path": "/dashboard",
+      "http_status": 200,
+      "latency_ms": 1409.9,
+      "bytes": 1820,
+      "detail": "HTTP 200 (1409.9 ms, 1820 B)",
+      "status": "PASS"
+    },
+    {
+      "id": "UI-03",
+      "category": "spa_route",
+      "target": "Route /map",
+      "path": "/map",
+      "http_status": 200,
+      "latency_ms": 1021.4,
+      "bytes": 1820,
+      "detail": "HTTP 200 (1021.4 ms, 1820 B)",
+      "status": "PASS"
+    },
+    {
+      "id": "UI-04",
+      "category": "spa_route",
+      "target": "Route /forecast",
+      "path": "/forecast",
+      "http_status": 200,
+      "latency_ms": 924.7,
+      "bytes": 1820,
+      "detail": "HTTP 200 (924.7 ms, 1820 B)",
+      "status": "PASS"
+    },
+    {
+      "id": "UI-05",
+      "category": "spa_route",
+      "target": "Route /green-city",
+      "path": "/green-city",
+      "http_status": 200,
+      "latency_ms": 877.1,
+      "bytes": 1820,
+      "detail": "HTTP 200 (877.1 ms, 1820 B)",
+      "status": "PASS"
+    },
+    {
+      "id": "UI-06",
+      "category": "spa_route",
+      "target": "Route /insights",
+      "path": "/insights",
+      "http_status": 200,
+      "latency_ms": 725.4,
+      "bytes": 1820,
+      "detail": "HTTP 200 (725.4 ms, 1820 B)",
+      "status": "PASS"
+    },
+    {
+      "id": "UI-07",
+      "category": "spa_route",
+      "target": "Route /download",
+      "path": "/download",
+      "http_status": 200,
+      "latency_ms": 687.9,
+      "bytes": 1820,
+      "detail": "HTTP 200 (687.9 ms, 1820 B)",
+      "status": "PASS"
+    },
+    {
+      "id": "PWA-01",
+      "category": "pwa_asset",
+      "target": "PWA /manifest.webmanifest",
+      "path": "/manifest.webmanifest",
+      "http_status": 200,
+      "latency_ms": 575.6,
+      "bytes": 1167,
+      "detail": "HTTP 200 (575.6 ms, 1167 B)",
+      "status": "PASS"
+    },
+    {
+      "id": "PWA-02",
+      "category": "pwa_asset",
+      "target": "PWA /sw.js",
+      "path": "/sw.js",
+      "http_status": 200,
+      "latency_ms": 760.4,
+      "bytes": 1482,
+      "detail": "HTTP 200 (760.4 ms, 1482 B)",
+      "status": "PASS"
+    },
+    {
+      "id": "PWA-03",
+      "category": "pwa_asset",
+      "target": "PWA /icons/icon-192.png",
+      "path": "/icons/icon-192.png",
+      "http_status": 200,
+      "latency_ms": 666.8,
+      "bytes": 996,
+      "detail": "HTTP 200 (666.8 ms, 996 B)",
+      "status": "PASS"
+    },
+    {
+      "id": "PWA-04",
+      "category": "pwa_asset",
+      "target": "PWA /icons/icon-512.png",
+      "path": "/icons/icon-512.png",
+      "http_status": 200,
+      "latency_ms": 815.3,
+      "bytes": 3450,
+      "detail": "HTTP 200 (815.3 ms, 3450 B)",
+      "status": "PASS"
+    },
+    {
+      "id": "PWA-05",
+      "category": "pwa_asset",
+      "target": "PWA /icons/icon.svg",
+      "path": "/icons/icon.svg",
+      "http_status": 200,
+      "latency_ms": 821.1,
+      "bytes": 564,
+      "detail": "HTTP 200 (821.1 ms, 564 B)",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-01",
+      "category": "api_endpoint",
+      "target": "GET /api/health",
+      "path": "/api/health",
+      "http_status": 200,
+      "latency_ms": 1029.5,
+      "bytes": 133,
+      "detail": "HTTP 200 (1029.5 ms, 133 B) | status='ok'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-02",
+      "category": "api_endpoint",
+      "target": "GET /api/dataset/metadata",
+      "path": "/api/dataset/metadata",
+      "http_status": 200,
+      "latency_ms": 1074.0,
+      "bytes": 2225,
+      "detail": "HTTP 200 (1074.0 ms, 2225 B) | status='missing_dataset'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-03",
+      "category": "api_endpoint",
+      "target": "POST /api/dataset/reload",
+      "path": "/api/dataset/reload",
+      "http_status": 200,
+      "latency_ms": 1206.8,
+      "bytes": 2225,
+      "detail": "HTTP 200 (1206.8 ms, 2225 B) | status='missing_dataset'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-04",
+      "category": "api_endpoint",
+      "target": "GET /api/filters",
+      "path": "/api/filters",
+      "http_status": 200,
+      "latency_ms": 993.2,
+      "bytes": 315,
+      "detail": "HTTP 200 (993.2 ms, 315 B) | status='missing_dataset'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-05",
+      "category": "api_endpoint",
+      "target": "GET /api/summary",
+      "path": "/api/summary",
+      "http_status": 200,
+      "latency_ms": 1048.9,
+      "bytes": 182,
+      "detail": "HTTP 200 (1048.9 ms, 182 B) | status='missing_dataset'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-06",
+      "category": "api_endpoint",
+      "target": "GET /api/timeseries",
+      "path": "/api/timeseries",
+      "http_status": 200,
+      "latency_ms": 914.9,
+      "bytes": 176,
+      "detail": "HTTP 200 (914.9 ms, 176 B) | status='missing_dataset'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-07",
+      "category": "api_endpoint",
+      "target": "GET /api/comparisons",
+      "path": "/api/comparisons",
+      "http_status": 200,
+      "latency_ms": 940.3,
+      "bytes": 175,
+      "detail": "HTTP 200 (940.3 ms, 175 B) | status='missing_dataset'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-08",
+      "category": "api_endpoint",
+      "target": "GET /api/records",
+      "path": "/api/records",
+      "http_status": 200,
+      "latency_ms": 1031.3,
+      "bytes": 184,
+      "detail": "HTTP 200 (1031.3 ms, 184 B) | status='missing_dataset'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-09",
+      "category": "api_endpoint",
+      "target": "GET /api/map",
+      "path": "/api/map",
+      "http_status": 200,
+      "latency_ms": 1269.7,
+      "bytes": 252,
+      "detail": "HTTP 200 (1269.7 ms, 252 B) | status='missing_dataset'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-10",
+      "category": "api_endpoint",
+      "target": "GET /api/insights",
+      "path": "/api/insights",
+      "http_status": 200,
+      "latency_ms": 912.5,
+      "bytes": 256,
+      "detail": "HTTP 200 (912.5 ms, 256 B) | status='missing_dataset'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-11",
+      "category": "api_endpoint",
+      "target": "GET /api/forecast/options",
+      "path": "/api/forecast/options",
+      "http_status": 200,
+      "latency_ms": 854.1,
+      "bytes": 209,
+      "detail": "HTTP 200 (854.1 ms, 209 B) | status='missing_dataset'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-12",
+      "category": "api_endpoint",
+      "target": "GET /api/forecast",
+      "path": "/api/forecast?location=Delhi&pollutant=pm25",
+      "http_status": 200,
+      "latency_ms": 907.0,
+      "bytes": 212,
+      "detail": "HTTP 200 (907.0 ms, 212 B) | status='missing_dataset'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-13",
+      "category": "api_endpoint",
+      "target": "GET /api/precautions",
+      "path": "/api/precautions?pollutant=pm25&value=95",
+      "http_status": 200,
+      "latency_ms": 956.3,
+      "bytes": 2174,
+      "detail": "HTTP 200 (956.3 ms, 2174 B) | status=''",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-14",
+      "category": "api_endpoint",
+      "target": "GET /api/green-city",
+      "path": "/api/green-city",
+      "http_status": 200,
+      "latency_ms": 1025.4,
+      "bytes": 12311,
+      "detail": "HTTP 200 (1025.4 ms, 12311 B) | status=''",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-15",
+      "category": "api_endpoint",
+      "target": "GET /api/india/locations",
+      "path": "/api/india/locations",
+      "http_status": 200,
+      "latency_ms": 1180.5,
+      "bytes": 20418,
+      "detail": "HTTP 200 (1180.5 ms, 20418 B) | status='ready'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-16",
+      "category": "api_endpoint",
+      "target": "GET /api/india/search",
+      "path": "/api/india/search?q=Ooty",
+      "http_status": 200,
+      "latency_ms": 1627.2,
+      "bytes": 241,
+      "detail": "HTTP 200 (1627.2 ms, 241 B) | status='ready'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-17",
+      "category": "api_endpoint",
+      "target": "GET /api/india/map",
+      "path": "/api/india/map?pollutant=pm25&horizon=24",
+      "http_status": 200,
+      "latency_ms": 2593.2,
+      "bytes": 39954,
+      "detail": "HTTP 200 (2593.2 ms, 39954 B) | status='ready'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-18",
+      "category": "api_endpoint",
+      "target": "GET /api/india/insights",
+      "path": "/api/india/insights?pollutant=pm25&horizon=24",
+      "http_status": 200,
+      "latency_ms": 937.3,
+      "bytes": 17455,
+      "detail": "HTTP 200 (937.3 ms, 17455 B) | status='ready'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-19",
+      "category": "api_endpoint",
+      "target": "GET /api/india/forecast",
+      "path": "/api/india/forecast?location=Delhi&pollutant=pm25&horizon=24",
+      "http_status": 200,
+      "latency_ms": 1505.1,
+      "bytes": 9542,
+      "detail": "HTTP 200 (1505.1 ms, 9542 B) | status='ready'",
+      "status": "PASS"
+    },
+    {
+      "id": "EP-20",
+      "category": "api_endpoint",
+      "target": "GET /api/export/csv",
+      "path": "/api/export/csv",
+      "http_status": 200,
+      "latency_ms": 1225.0,
+      "bytes": 27,
+      "detail": "HTTP 200 (1225.0 ms, 27 B)",
+      "status": "PASS"
+    }
+  ]
+}
